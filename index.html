@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Acolher Psicologia e Saúde | Psicólogas em Eldorado do Sul e on-line</title>
 <meta name="description" content="Psicoterapia, avaliação psicológica e psicopedagogia em Eldorado do Sul (RS) e on-line, para crianças, adolescentes, adultos e idosos.">
-<meta name="theme-color" content="#f4edf2">
+<meta name="theme-color" content="#2a182f">
 <!-- PRÉVIA: retirar esta linha quando o site virar o oficial -->
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
@@ -13,15 +13,14 @@
 <meta property="og:title" content="Acolher Psicologia e Saúde">
 <meta property="og:description" content="Existe um espaço onde você não precisa dar conta de tudo.">
 <!-- Endereço da prévia. Trocar og:image e og:url quando o site for para o domínio oficial. -->
-<meta property="og:image" content="https://smoreiraparanhos-web.github.io/site-para-clinica/assets/img/abertura-fim.jpg">
+<meta property="og:image" content="https://smoreiraparanhos-web.github.io/site-para-clinica/assets/img/compartilhar.jpg">
 <meta property="og:url" content="https://smoreiraparanhos-web.github.io/site-para-clinica/">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/fraunces-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/base.css">
-<link rel="stylesheet" href="assets/css/abertura.css">
+<link rel="stylesheet" href="assets/css/cena.css">
 <link rel="stylesheet" href="assets/css/secoes.css">
-<link rel="stylesheet" href="assets/css/celular.css">
-<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('intro'))document.documentElement.classList.add('sem-intro')}catch(e){}</script>
+<script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Acolher Psicologia e Saúde","telephone":"+55-51-99890-0520","areaServed":"Eldorado do Sul, RS","address":{"@type":"PostalAddress","streetAddress":"Av. Getúlio Vargas, 333, salas 01 e 06","addressLocality":"Eldorado do Sul","addressRegion":"RS","addressCountry":"BR"},"sameAs":["https://www.instagram.com/acolherpsi520/"]}
 </script>
@@ -36,13 +35,10 @@
   </symbol>
 </svg>
 
-<div class="intro" aria-hidden="true" data-intro><i></i><i></i><div><svg><use href="#marca"/></svg><b>Acolher</b></div></div>
-<div class="progresso" aria-hidden="true"></div>
-
-<header class="topo is-sobre-imagem" data-topo>
-  <a class="topo__marca" href="#inicio" aria-label="Acolher Psicologia e Saúde, início">
-    <svg aria-hidden="true"><use href="#marca"/></svg><span class="script">Acolher</span>
-  </a>
+<header class="topo" data-tema="noite">
+  <a class="topo__marca" href="#inicio" aria-label="Acolher Psicologia e Saúde, início"><svg aria-hidden="true"><use href="#marca"/></svg><span>Acolher</span></a>
+  <button class="pausa" type="button" aria-pressed="false"><span class="oculto">Pausar animações</span></button>
+  <a class="topo__zap" data-zap href="https://wa.me/5551998900520">WhatsApp</a>
   <button class="topo__abrir" type="button" aria-expanded="false" aria-controls="menu"><span></span><span></span><em class="oculto">Abrir menu</em></button>
   <nav class="menu" id="menu" aria-label="Principal">
     <ul>
@@ -54,22 +50,38 @@
       <li><a href="#perguntas">Dúvidas<small>Antes de começar</small></a></li>
     </ul>
   </nav>
-  <a class="btn btn--pequeno topo__zap" data-zap href="https://wa.me/5551998900520">WhatsApp</a>
 </header>
 
 <main id="conteudo" tabindex="-1">
 
-<section class="abertura" id="inicio">
-  <video data-video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-  <div class="abertura__texto">
-    <h1 data-titulo>Existe um espaço onde você não precisa <em>dar conta de tudo.</em></h1>
-    <p class="abertura__sub">Um lugar para ser escutado, compreender seus sentimentos e encontrar novas possibilidades, respeitando seu próprio tempo.</p>
-    <div class="abertura__botoes">
-      <a class="btn btn--claro" href="#sobre">Conheça a Acolher</a>
-      <a class="btn btn--vidro" data-zap href="https://wa.me/5551998900520">Conversar pelo WhatsApp</a>
-    </div>
-    <p class="abertura__giro" aria-hidden="true"><span>Sem julgamento.</span><span>No seu tempo.</span><span>Uma conversa de cada vez.</span></p>
+<section class="cena" id="inicio" data-tema="noite">
+  <div class="palco">
+    <div class="luz" aria-hidden="true"></div>
+    <h1 class="titulo" aria-label="Existe um espaço onde você não precisa dar conta de tudo.">
+      <span>Existe um</span><span>espaço onde</span><span>você não</span><span>precisa</span><span class="it">dar conta</span><span class="it">de tudo.</span>
+    </h1>
+    <p class="grito"><span>Sem</span><span class="it">julgamento.</span></p>
+    <p class="grito"><span>No seu</span><span class="it">tempo.</span></p>
+    <p class="grito"><span>Uma</span><span>conversa</span><span class="it">de cada vez.</span></p>
+    <svg class="asas" viewBox="-110 -90 220 180" aria-hidden="true">
+      <g class="asa"><path d="M0 0C-12-42-44-82-78-70C-98-52-72-10 0 0Z"/><path d="M0 4C-40 2-78 22-66 48C-48 74-14 44 0 4Z"/></g>
+      <g class="asa"><path d="M0 0C12-42 44-82 78-70C98-52 72-10 0 0Z"/><path d="M0 4C40 2 78 22 66 48C48 74 14 44 0 4Z"/></g>
+    </svg>
+    <p class="guia" aria-hidden="true"><span>puxe o ar</span><span>solte</span></p>
   </div>
+</section>
+
+<section class="secao papel" id="sobre" data-tema="papel">
+  <p class="abre">Um lugar para ser escutado, compreender seus sentimentos e encontrar novas possibilidades, respeitando seu próprio tempo.</p>
+  <h2 class="leitura" data-acende>Somos uma clínica dedicada ao desenvolvimento humano, ao autoconhecimento e à <em>arte de viver bem.</em></h2>
+  <p class="corpo">Nosso propósito é oferecer suporte psicológico de qualidade, ajudando quem chega a enfrentar desafios emocionais e mentais e a construir uma vida mais equilibrada e saudável.</p>
+  <ol class="caminho">
+    <li><h3>Antes da sessão</h3><p>O acolhimento começa no primeiro contato, pelo telefone ou WhatsApp. Pergunte o que quiser, sem pressa.</p></li>
+    <li><h3>Na chegada</h3><p>Uma recepção atenciosa, um espaço cuidado em cada detalhe e um tempo para respirar antes de entrar.</p></li>
+    <li><h3>Na escuta</h3><p>Cada profissional recebe a sua história com atenção, sigilo e respeito pelo seu jeito de sentir.</p></li>
+    <li><h3>Ao longo do caminho</h3><p>O cuidado é revisto junto com você, para continuar fazendo sentido.</p></li>
+  </ol>
+  <blockquote class="frase" data-acende>Acolher é reconhecer que cada pessoa tem seu próprio tempo, sua própria história e sua maneira de sentir.</blockquote>
 </section>
 
 <div class="letreiro">
@@ -77,34 +89,35 @@
   <div class="letreiro__trilho" aria-hidden="true"><div><span>Psicoterapia<svg><use href="#marca"/></svg></span><span>Avaliação psicológica<svg><use href="#marca"/></svg></span><span>Psicologia infantil<svg><use href="#marca"/></svg></span><span>Psicopedagogia<svg><use href="#marca"/></svg></span><span>Neuropsicopedagogia<svg><use href="#marca"/></svg></span><span>Presencial e on-line<svg><use href="#marca"/></svg></span><span>Todas as idades<svg><use href="#marca"/></svg></span></div><div><span>Psicoterapia<svg><use href="#marca"/></svg></span><span>Avaliação psicológica<svg><use href="#marca"/></svg></span><span>Psicologia infantil<svg><use href="#marca"/></svg></span><span>Psicopedagogia<svg><use href="#marca"/></svg></span><span>Neuropsicopedagogia<svg><use href="#marca"/></svg></span><span>Presencial e on-line<svg><use href="#marca"/></svg></span><span>Todas as idades<svg><use href="#marca"/></svg></span></div></div>
 </div>
 
-<section class="sobre secao" id="sobre">
-  <div class="sobre__abre">
-    <h2 data-titulo>Somos uma clínica dedicada ao desenvolvimento humano, ao autoconhecimento e à <em>arte de viver bem.</em></h2>
-    <p class="anim">Nosso propósito é oferecer suporte psicológico de qualidade, ajudando quem chega a enfrentar desafios emocionais e mentais e a construir uma vida mais equilibrada e saudável.</p>
+
+<section class="secao noite" id="idades" data-tema="noite">
+  <h2 class="gigante" data-linhas data-peso><span>Para quem</span><span><em>é o cuidado</em></span></h2>
+  <p class="abre">Cada fase da vida merece ser escutada com atenção.</p>
+  <div class="fases">
+    <details class="fase">
+      <summary><svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M24 42V22M24 24C12 24 8 16 8 8c10 0 16 5 16 16ZM24 28c10 0 16-6 16-15-10 0-16 6-16 15Z"/></svg><h3 data-linhas="fase"><span>Infância</span></h3></summary>
+      <div><p class="fase__tema">Emoções, desenvolvimento e expressão</p><p>A criança nem sempre explica com palavras. Brincar e desenhar também são formas de dizer.</p></div>
+    </details>
+    <details class="fase">
+      <summary><svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M24 6a18 18 0 1 0 .1 0ZM31 17l-5 11-9 3 5-11Z"/></svg><h3 data-linhas="fase"><span>Adolescência</span></h3></summary>
+      <div><p class="fase__tema">Identidade, relações e descobertas</p><p>Um lugar para falar de pressão, amizades e escolhas com alguém que escuta sem dar sermão.</p></div>
+    </details>
+    <details class="fase">
+      <summary><svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M10 42c0-12 28-10 28-22S22 14 22 6M16 6h12M6 42h10"/></svg><h3 data-linhas="fase"><span>Vida adulta</span></h3></summary>
+      <div><p class="fase__tema">Ansiedade, mudanças e autoconhecimento</p><p>Para quando a rotina pesa, uma relação muda ou bate a vontade de se entender melhor.</p></div>
+    </details>
+    <details class="fase">
+      <summary><svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M6 34h36M14 34a10 10 0 0 1 20 0M24 16v-6M10 22l-4-4M38 22l4-4M12 42h24"/></svg><h3 data-linhas="fase"><span>Terceira idade</span></h3></summary>
+      <div><p class="fase__tema">Vínculos, perdas e novos ciclos</p><p>Escuta para o envelhecer, para as despedidas e para os começos que ainda chegam.</p></div>
+    </details>
   </div>
-  <ol class="caminho">
-    <li class="anim"><h3>Antes da sessão</h3><p>O acolhimento começa no primeiro contato, pelo telefone ou WhatsApp. Pergunte o que quiser, sem pressa.</p></li>
-    <li class="anim"><h3>Na chegada</h3><p>Uma recepção atenciosa, um espaço cuidado em cada detalhe e um tempo para respirar antes de entrar.</p></li>
-    <li class="anim"><h3>Na escuta</h3><p>Cada profissional recebe a sua história com atenção, sigilo e respeito pelo seu jeito de sentir.</p></li>
-    <li class="anim"><h3>Ao longo do caminho</h3><p>O cuidado é revisto junto com você, para continuar fazendo sentido.</p></li>
-  </ol>
-  <blockquote class="frase" data-titulo>Acolher é reconhecer que cada pessoa tem seu próprio tempo, sua própria história e sua maneira de sentir.</blockquote>
 </section>
 
-<section class="idades secao" id="idades">
-  <header><h2 data-titulo>Para quem é o cuidado</h2><p class="anim">Cada fase da vida merece ser escutada com atenção.</p></header>
-  <ul class="idades__lista">
-    <li class="idade anim"><svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M24 42V22M24 24C12 24 8 16 8 8c10 0 16 5 16 16ZM24 28c10 0 16-6 16-15-10 0-16 6-16 15Z"/></svg><h3>Infância</h3><p class="idade__tema">Emoções, desenvolvimento e expressão</p><p>A criança nem sempre explica com palavras. Brincar e desenhar também são formas de dizer.</p></li>
-    <li class="idade anim"><svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M24 6a18 18 0 1 0 .1 0ZM31 17l-5 11-9 3 5-11Z"/></svg><h3>Adolescência</h3><p class="idade__tema">Identidade, relações e descobertas</p><p>Um lugar para falar de pressão, amizades e escolhas com alguém que escuta sem dar sermão.</p></li>
-    <li class="idade anim"><svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M10 42c0-12 28-10 28-22S22 14 22 6M16 6h12M6 42h10"/></svg><h3>Vida adulta</h3><p class="idade__tema">Ansiedade, mudanças e autoconhecimento</p><p>Para quando a rotina pesa, uma relação muda ou bate a vontade de se entender melhor.</p></li>
-    <li class="idade anim"><svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M6 34h36M14 34a10 10 0 0 1 20 0M24 16v-6M10 22l-4-4M38 22l4-4M12 42h24"/></svg><h3>Terceira idade</h3><p class="idade__tema">Vínculos, perdas e novos ciclos</p><p>Escuta para o envelhecer, para as despedidas e para os começos que ainda chegam.</p></li>
-  </ul>
-</section>
-
-<section class="servicos secao" id="servicos">
-  <header><h2 data-titulo>Como podemos ajudar</h2><p class="anim">Não existe uma única maneira de começar a cuidar de si. Toque em um atendimento para entender como ele é.</p></header>
+<section class="secao papel" id="servicos" data-tema="papel">
+  <h2 class="gigante" data-linhas data-peso><span>Como</span><span><em>podemos ajudar</em></span></h2>
+  <p class="abre">Não existe uma única maneira de começar a cuidar de si. Toque em um atendimento para entender como ele é.</p>
   <div class="servicos__lista">
-    <details class="servico anim" name="servico" open>
+    <details class="servico" name="servico">
       <summary><svg class="servico__icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h12v9H9l-5 4ZM16 9h4v11l-4-3h-6v-3"/></svg><h3>Psicoterapia</h3><span>Nem sempre conseguimos explicar o que sentimos. E tudo bem.</span></summary>
       <dl>
         <div><dt>Para quem é</dt><dd>Crianças, adolescentes, adultos e idosos.</dd></div>
@@ -113,7 +126,7 @@
         <div><dt>Como começar</dt><dd><a data-zap="Olá! Vi o site da Acolher e quero saber mais sobre psicoterapia." href="https://wa.me/5551998900520">Perguntar sobre psicoterapia</a></dd></div>
       </dl>
     </details>
-    <details class="servico anim" name="servico">
+    <details class="servico" name="servico">
       <summary><svg class="servico__icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v17H7ZM9.5 4V2.5h5V4M9.5 12l2 2 3.5-4"/></svg><h3>Avaliação psicológica</h3><span>Entender com cuidado antes de decidir o caminho.</span></summary>
       <dl>
         <div><dt>Para quem é</dt><dd>Quem precisa responder a uma pergunta sobre comportamento, emoções ou desenvolvimento.</dd></div>
@@ -122,7 +135,7 @@
         <div><dt>Como começar</dt><dd><a data-zap="Olá! Vi o site da Acolher e quero saber mais sobre avaliação psicológica." href="https://wa.me/5551998900520">Perguntar sobre avaliação psicológica</a></dd></div>
       </dl>
     </details>
-    <details class="servico anim" name="servico">
+    <details class="servico" name="servico">
       <summary><svg class="servico__icone" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 6 7-6 8-6-8ZM12 3v15M6 10h12M12 18c-1 2 1 2 0 4"/></svg><h3>Psicologia infantil</h3><span>A criança também tem o que contar, do jeito dela.</span></summary>
       <dl>
         <div><dt>Para quem é</dt><dd>Crianças e suas famílias.</dd></div>
@@ -131,7 +144,7 @@
         <div><dt>Como começar</dt><dd><a data-zap="Olá! Vi o site da Acolher e quero saber mais sobre psicologia infantil." href="https://wa.me/5551998900520">Perguntar sobre psicologia infantil</a></dd></div>
       </dl>
     </details>
-    <details class="servico anim" name="servico">
+    <details class="servico" name="servico">
       <summary><svg class="servico__icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1v14"/></svg><h3>Psicopedagogia e neuropsicopedagogia</h3><span>Cada pessoa aprende no seu ritmo.</span></summary>
       <dl>
         <div><dt>Para quem é</dt><dd>Quem encontra barreiras para aprender, na escola ou fora dela.</dd></div>
@@ -140,7 +153,7 @@
         <div><dt>Como começar</dt><dd><a data-zap="Olá! Vi o site da Acolher e quero saber mais sobre psicopedagogia e neuropsicopedagogia." href="https://wa.me/5551998900520">Perguntar sobre psicopedagogia e neuropsicopedagogia</a></dd></div>
       </dl>
     </details>
-    <details class="servico anim" name="servico">
+    <details class="servico" name="servico">
       <summary><svg class="servico__icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3 14.500 3 8.500C3 4.500 9 3 12 7c3-4 9-2.500 9 1.500 0 6-9 11.500-9 11.500Z"/></svg><h3>Apoio a mães de crianças autistas</h3><span>Você também merece o cuidado que oferece ao mundo.</span></summary>
       <dl>
         <div><dt>Para quem é</dt><dd>Mães de crianças autistas.</dd></div>
@@ -149,7 +162,7 @@
         <div><dt>Como começar</dt><dd><a data-zap="Olá! Vi o site da Acolher e quero saber mais sobre apoio a mães de crianças autistas." href="https://wa.me/5551998900520">Perguntar sobre apoio a mães de crianças autistas</a></dd></div>
       </dl>
     </details>
-    <details class="servico anim" name="servico">
+    <details class="servico" name="servico">
       <summary><svg class="servico__icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 .1 0ZM12 8a4 4 0 1 0 .1 0ZM6 6l3 3M18 6l-3 3M6 18l3-3M18 18l-3-3"/></svg><h3>Apoio em momentos de crise</h3><span>Depois do susto, ninguém precisa ficar sozinho.</span></summary>
       <dl>
         <div><dt>Para quem é</dt><dd>Quem passou por enchentes, desastres naturais ou outros eventos traumáticos.</dd></div>
@@ -161,104 +174,110 @@
   </div>
 </section>
 
-<section class="respirar secao">
-  <h2 data-titulo>Antes de continuar, respire.</h2>
-  <p class="anim">Acompanhe a borboleta por alguns instantes.</p>
-  <div class="respirar__palco anim" aria-hidden="true">
-    <svg viewBox="-110 -90 220 180">
-      <g class="asa"><path class="asa__cima" d="M0 0C-12-42-44-82-78-70C-98-52-72-10 0 0Z"/><path class="asa__baixo" d="M0 4C-40 2-78 22-66 48C-48 74-14 44 0 4Z"/></g>
-      <g class="asa"><path class="asa__cima" d="M0 0C12-42 44-82 78-70C98-52 72-10 0 0Z"/><path class="asa__baixo" d="M0 4C40 2 78 22 66 48C48 74 14 44 0 4Z"/></g>
-      <path class="corpo" d="M0-20V36M0-20C-3-36-10-44-18-48M0-20C3-36 10-44 18-48"/>
-    </svg>
-  </div>
+<section class="secao noite respirar" data-tema="noite">
+  <h2>Antes de continuar, respire.</h2>
+  <p>Acompanhe a borboleta por alguns instantes.</p>
+  <svg viewBox="-110 -90 220 180" aria-hidden="true">
+    <g class="asa"><path class="cima" d="M0 0C-12-42-44-82-78-70C-98-52-72-10 0 0Z"/><path class="baixo" d="M0 4C-40 2-78 22-66 48C-48 74-14 44 0 4Z"/></g>
+    <g class="asa"><path class="cima" d="M0 0C12-42 44-82 78-70C98-52 72-10 0 0Z"/><path class="baixo" d="M0 4C40 2 78 22 66 48C48 74 14 44 0 4Z"/></g>
+  </svg>
   <p class="respirar__guia"><span>Puxe o ar devagar</span><span>Solte sem pressa</span></p>
 </section>
 
-<section class="equipe secao" id="equipe">
-  <header><h2 data-titulo>Quem vai te escutar</h2><p class="anim">Por trás de cada atendimento existe uma profissional, uma trajetória e um compromisso com o cuidado.</p></header>
-  <!-- FOTO REAL: dentro do .pro__arco da profissional, acrescente
-       <img src="assets/img/equipe-nome.webp" width="480" height="600" loading="lazy" alt="Nome e profissão">
-       e retire o aria-hidden="true" desse .pro__arco. O cartão se ajusta sozinho. -->
-  <ul class="equipe__lista">
-    <li class="pro anim"><div class="pro__arco" aria-hidden="true"><svg><use href="#marca"/></svg><b>SC</b></div><h3>Sabrina Souza da Cruz</h3><p>Psicóloga, CRP 07/13456</p></li>
-    <li class="pro anim"><div class="pro__arco" aria-hidden="true"><svg><use href="#marca"/></svg><b>TQ</b></div><h3>Tatiana Quintana</h3><p>Psicóloga</p></li>
-    <li class="pro anim"><div class="pro__arco" aria-hidden="true"><svg><use href="#marca"/></svg><b>RV</b></div><h3>Rosaura Vargas</h3><p>Neuropsicopedagoga</p></li>
+<section class="secao papel" id="equipe" data-tema="papel">
+  <h2 class="gigante" data-linhas data-peso><span>Quem vai</span><span><em>te escutar</em></span></h2>
+  <p class="abre">Por trás de cada atendimento existe uma profissional, uma trajetória e um compromisso com o cuidado.</p>
+  <!-- FOTO REAL: dentro do .pro__foto, acrescente <img src="assets/img/equipe-nome.webp" width="480" height="600" loading="lazy" alt="Nome e profissão">
+       e retire o aria-hidden="true". O cartão se ajusta sozinho. -->
+  <ul class="equipe">
+    <li class="pro">
+      <div class="pro__foto" aria-hidden="true"><b>SC</b></div>
+      <h3 data-linhas="nome" aria-label="Sabrina Souza da Cruz"><span>Sabrina</span><span><em>Souza da Cruz</em></span></h3><p>Psicóloga, CRP 07/13456</p>
+    </li>
+    <li class="pro">
+      <div class="pro__foto" aria-hidden="true"><b>TQ</b></div>
+      <h3 data-linhas="nome" aria-label="Tatiana Quintana"><span>Tatiana</span><span><em>Quintana</em></span></h3><p>Psicóloga</p>
+    </li>
+    <li class="pro">
+      <div class="pro__foto" aria-hidden="true"><b>RV</b></div>
+      <h3 data-linhas="nome" aria-label="Rosaura Vargas"><span>Rosaura</span><span><em>Vargas</em></span></h3><p>Neuropsicopedagoga</p>
+    </li>
   </ul>
 </section>
 
-<section class="relatos secao" id="relatos">
-  <h2 data-titulo>O que dizem sobre a Acolher</h2>
-  <figure class="relato anim">
-    <div class="estrelas" role="img" aria-label="5 de 5 estrelas"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div>
-    <blockquote data-titulo>Ótimo lugar, com profissionais atenciosos.</blockquote>
+<section class="secao noite" id="relatos" data-tema="noite">
+  <h2 class="rotulo">O que dizem sobre a Acolher</h2>
+  <figure>
+    <div class="estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</div>
+    <blockquote class="leitura" data-acende>Ótimo lugar, com profissionais atenciosos.</blockquote>
     <figcaption>Avaliação no Google</figcaption>
   </figure>
-  <p class="anim">Cada palavra de carinho nos emociona e reafirma o propósito que deu origem à Acolher: fazer quem chega se sentir ouvido.</p>
+  <p class="corpo">Cada palavra de carinho nos emociona e reafirma o propósito que deu origem à Acolher: fazer quem chega se sentir ouvido.</p>
 </section>
 
-<section class="passos secao">
-  <h2 data-titulo>Como começa</h2>
-  <ol class="passos__lista anim">
+<section class="secao papel" data-tema="papel">
+  <h2 class="gigante" data-linhas data-peso><span>Como</span><span><em>começa</em></span></h2>
+  <ol class="passos">
     <li><h3>Você manda uma mensagem</h3><p>Pode ser só um "oi". Não precisa explicar tudo.</p></li>
     <li><h3>A gente combina um horário</h3><p>Presencial em Eldorado do Sul ou on-line, como for melhor para você.</p></li>
     <li><h3>Vocês conversam</h3><p>A primeira sessão é para se conhecer, no seu ritmo.</p></li>
   </ol>
-  <p class="frase" data-titulo>Um primeiro passo não precisa ser grande. Só precisa ser seu.</p>
+  <p class="frase" data-acende>Um primeiro passo não precisa ser grande. Só precisa ser seu.</p>
 </section>
 
-<section class="perguntas secao" id="perguntas">
-  <header><h2 data-titulo>Dúvidas frequentes</h2><p class="anim">O que costuma dar um frio na barriga, respondido sem complicar.</p></header>
+<section class="secao papel perguntas" id="perguntas" data-tema="papel">
+  <h2 class="gigante" data-linhas data-peso><span>Dúvidas</span><span><em>frequentes</em></span></h2>
+  <p class="abre">O que costuma dar um frio na barriga, respondido sem complicar.</p>
   <div>
-    <details class="anim" name="duvida"><summary>Como funciona a primeira consulta?</summary><p>É um encontro para se conhecer. A psicóloga pergunta o que trouxe você, explica o sigilo e vocês combinam os próximos passos.</p></details>
-    <details class="anim" name="duvida"><summary>Não sei o que falar. E agora?</summary><p>Tudo bem. A psicóloga conduz o começo com perguntas. O silêncio também faz parte.</p></details>
-    <details class="anim" name="duvida" data-extra><summary>Preciso ter um diagnóstico?</summary><p>Não. Basta a vontade de conversar sobre o que você está vivendo.</p></details>
-    <details class="anim" name="duvida" data-extra><summary>Terapia não é só para casos graves?</summary><p>Não. Muita gente procura para lidar com a rotina, tomar uma decisão ou se conhecer melhor.</p></details>
-    <details class="anim" name="duvida" data-extra><summary>Tenho medo de ser julgado.</summary><p>A escuta é sem julgamento. O sigilo é um dever previsto no Código de Ética do Psicólogo.</p></details>
-    <details class="anim" name="duvida" data-extra><summary>Como escolher a profissional?</summary><p>Conte na primeira mensagem o que você procura e para quem é o atendimento. A equipe indica quem pode receber você.</p></details>
-    <details class="anim" name="duvida" data-extra><summary>Qual é a duração de uma sessão?</summary><p>A equipe explica a duração e a frequência antes da primeira sessão. Pergunte pelo WhatsApp.</p></details>
-    <details class="anim" name="duvida"><summary>Como funciona o atendimento on-line?</summary><p>A conversa acontece por vídeo. Procure um lugar reservado, use fones se puder e confira a internet antes.</p></details>
-    <details class="anim" name="duvida" data-extra><summary>Como são os atendimentos infantis?</summary><p>Começam com uma conversa com os responsáveis. Depois, a criança é atendida com brincadeiras, desenhos e conversa.</p></details>
-    <details class="anim" name="duvida"><summary>Como funciona o sigilo?</summary><p>O que é dito na sessão é protegido. A quebra só é admitida em situações excepcionais previstas no Código de Ética, sempre com o mínimo necessário.</p></details>
-    <details class="anim" name="duvida"><summary>Como consultar horários e valores?</summary><p>Fale direto com a equipe pelo WhatsApp (51) 99890-0520.</p></details>
+    <details name="duvida"><summary>Como funciona a primeira consulta?</summary><p>É um encontro para se conhecer. A psicóloga pergunta o que trouxe você, explica o sigilo e vocês combinam os próximos passos.</p></details>
+    <details name="duvida"><summary>Não sei o que falar. E agora?</summary><p>Tudo bem. A psicóloga conduz o começo com perguntas. O silêncio também faz parte.</p></details>
+    <details name="duvida" data-extra><summary>Preciso ter um diagnóstico?</summary><p>Não. Basta a vontade de conversar sobre o que você está vivendo.</p></details>
+    <details name="duvida" data-extra><summary>Terapia não é só para casos graves?</summary><p>Não. Muita gente procura para lidar com a rotina, tomar uma decisão ou se conhecer melhor.</p></details>
+    <details name="duvida" data-extra><summary>Tenho medo de ser julgado.</summary><p>A escuta é sem julgamento. O sigilo é um dever previsto no Código de Ética do Psicólogo.</p></details>
+    <details name="duvida" data-extra><summary>Como escolher a profissional?</summary><p>Conte na primeira mensagem o que você procura e para quem é o atendimento. A equipe indica quem pode receber você.</p></details>
+    <details name="duvida" data-extra><summary>Qual é a duração de uma sessão?</summary><p>A equipe explica a duração e a frequência antes da primeira sessão. Pergunte pelo WhatsApp.</p></details>
+    <details name="duvida"><summary>Como funciona o atendimento on-line?</summary><p>A conversa acontece por vídeo. Procure um lugar reservado, use fones se puder e confira a internet antes.</p></details>
+    <details name="duvida" data-extra><summary>Como são os atendimentos infantis?</summary><p>Começam com uma conversa com os responsáveis. Depois, a criança é atendida com brincadeiras, desenhos e conversa.</p></details>
+    <details name="duvida"><summary>Como funciona o sigilo?</summary><p>O que é dito na sessão é protegido. A quebra só é admitida em situações excepcionais previstas no Código de Ética, sempre com o mínimo necessário.</p></details>
+    <details name="duvida"><summary>Como consultar horários e valores?</summary><p>Fale direto com a equipe pelo WhatsApp (51) 99890-0520.</p></details>
   </div>
 </section>
 
-<section class="leituras secao">
-  <header><h2 data-titulo>Para levar para casa</h2><p class="anim">Livros que já indicamos por aqui.</p></header>
+<section class="secao papel leituras" data-tema="papel">
+  <h2>Para levar para casa</h2>
+  <p class="abre">Livros que já indicamos por aqui.</p>
   <ul class="estante" tabindex="0" aria-label="Livros indicados">
-    <li class="livro livro--a anim"><strong>Talvez você deva conversar com alguém</strong><span>Lori Gottlieb</span></li>
-    <li class="livro livro--b anim"><strong>A coragem de ser imperfeito</strong><span>Brené Brown</span></li>
-    <li class="livro livro--c anim"><strong>Mindset</strong><span>Carol S. Dweck</span></li>
-    <li class="livro livro--d anim"><strong>O livro que você gostaria que seus pais tivessem lido</strong><span>Philippa Perry</span></li>
-    <li class="livro livro--e anim"><strong>O cavaleiro preso na armadura</strong><span>Robert Fisher</span></li>
+    <li class="livro livro--a"><strong>Talvez você deva conversar com alguém</strong><span>Lori Gottlieb</span></li>
+    <li class="livro livro--b"><strong>A coragem de ser imperfeito</strong><span>Brené Brown</span></li>
+    <li class="livro livro--c"><strong>Mindset</strong><span>Carol S. Dweck</span></li>
+    <li class="livro livro--d"><strong>O livro que você gostaria que seus pais tivessem lido</strong><span>Philippa Perry</span></li>
+    <li class="livro livro--e"><strong>O cavaleiro preso na armadura</strong><span>Robert Fisher</span></li>
   </ul>
 </section>
 
-<section class="contato secao" id="contato">
-  <svg class="contato__marca anim" aria-hidden="true"><use href="#marca"/></svg>
-  <h2 data-titulo>Você não precisa esperar tudo ficar difícil para procurar <em>acolhimento.</em></h2>
-  <p class="anim">Vamos conversar sobre como começar?</p>
-  <a class="btn btn--grande anim" data-zap href="https://wa.me/5551998900520">Conversar com a equipe</a>
+<section class="secao noite contato" id="contato" data-tema="noite">
+  <svg class="contato__marca" aria-hidden="true"><use href="#marca"/></svg>
+  <h2 class="gigante" data-linhas data-peso aria-label="Você não precisa esperar tudo ficar difícil para procurar acolhimento."><span>Você não precisa</span><span>esperar tudo</span><span>ficar difícil</span><span>para procurar</span><span><em>acolhimento.</em></span></h2>
+  <p class="abre">Vamos conversar sobre como começar?</p>
+  <a class="chamada" data-zap href="https://wa.me/5551998900520">Conversar com a equipe</a>
   <dl class="contato__dados">
-    <div class="anim"><dt>Telefone</dt><dd><a href="tel:+5551998900520">(51) 99890-0520</a></dd></div>
-    <div class="anim"><dt>Endereço</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Get%C3%BAlio+Vargas+333+Eldorado+do+Sul+RS" rel="noopener" target="_blank">Av. Getúlio Vargas, 333, salas 01 e 06<br>Eldorado do Sul, RS</a></dd></div>
-    <div class="anim"><dt>Instagram</dt><dd><a href="https://www.instagram.com/acolherpsi520/" rel="noopener" target="_blank">@acolherpsi520</a></dd></div>
+    <div><dt>Telefone</dt><dd><a href="tel:+5551998900520">(51) 99890-0520</a></dd></div>
+    <div><dt>Endereço</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Get%C3%BAlio+Vargas+333+Eldorado+do+Sul+RS" rel="noopener" target="_blank">Av. Getúlio Vargas, 333, salas 01 e 06<br>Eldorado do Sul, RS</a></dd></div>
+    <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/acolherpsi520/" rel="noopener" target="_blank">@acolherpsi520</a></dd></div>
   </dl>
 </section>
 
 </main>
 
 <footer class="rodape">
-  <p class="anim"><span class="script">Acolher</span> Psicologia e Saúde</p>
-  <p class="anim">Psicóloga Sabrina Souza da Cruz, CRP 07/13456.</p>
-  <p class="anim">Este site não é um canal de emergência. Em sofrimento intenso, ligue para o CVV no <a href="tel:188">188</a> (24 horas, gratuito) ou para o SAMU no <a href="tel:192">192</a>.</p>
+  <p><span class="script">Acolher</span> Psicologia e Saúde</p>
+  <p>Psicóloga Sabrina Souza da Cruz, CRP 07/13456.</p>
+  <p>Este site não é um canal de emergência. Em sofrimento intenso, ligue para o CVV no <a href="tel:188">188</a> (24 horas, gratuito) ou para o SAMU no <a href="tel:192">192</a>.</p>
 </footer>
 
-<button class="pausa" type="button" aria-pressed="false"><span class="oculto">Pausar animações</span></button>
-<a class="zap-fixo" data-zap data-zap-fixo href="https://wa.me/5551998900520">WhatsApp</a>
+<a class="zap-fixo" data-zap href="https://wa.me/5551998900520"><span class="oculto">Conversar pelo WhatsApp</span></a>
 
-<script src="assets/js/abertura.js" defer></script>
+<script src="assets/js/cena.js" defer></script>
 <script src="assets/js/pagina.js" defer></script>
-<script src="assets/js/celular.js" defer></script>
 </body>
 </html>
