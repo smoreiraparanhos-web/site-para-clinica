@@ -177,4 +177,3 @@ header p,.sobre__abre p{color:var(--ink-soft);max-width:52ch}
   .letreiro__trilho div+div{display:none}
   .respirar__guia span:last-child{display:none}
 }
-@media (max-width:640px){.pro__arco{aspect-ratio:6/5;border-radius:180px 180px 20px 20px}.pro__arco svg{width:36%}}
