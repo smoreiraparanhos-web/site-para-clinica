@@ -57,7 +57,7 @@
     const naAbertura = abertura.getBoundingClientRect().bottom > 90;
     topo.classList.toggle('is-sobre-imagem', naAbertura);
     topo.classList.toggle('is-solido', !naAbertura);
-    fixo.classList.toggle('is-visivel', !naAbertura && contato.getBoundingClientRect().top > innerHeight * 0.6);
+    fixo.classList.toggle('is-visivel', !naAbertura && contato.getBoundingClientRect().top > innerHeight);
     const total = raiz.scrollHeight - innerHeight;
     raiz.style.setProperty('--lido', total > 0 ? (scrollY / total).toFixed(4) : 0);
     let atual = -1;

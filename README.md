@@ -23,7 +23,7 @@ Settings, Pages, "Deploy from a branch", branch `main`, pasta `/ (root)`.
 | `assets/css/base.css` | cores, fontes, topo, menu e botões |
 | `assets/css/abertura.css` | abertura em vídeo |
 | `assets/css/secoes.css` | seções e animações |
-| `assets/css/celular.css`, `assets/js/celular.js` | experiência do celular |
+| `assets/css/celular.css`, `assets/js/celular.js` | celular: alinhamento, trilha da borboleta, faixas, dúvidas |
 | `assets/js/abertura.js` | vídeo automático |
 | `assets/js/pagina.js` | entradas, menu, WhatsApp e pausa |
 | `docs/` | registro das decisões de design |
