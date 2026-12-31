@@ -2,21 +2,27 @@
 (() => {
   const video = document.querySelector('[data-video]');
   const calmo = matchMedia('(prefers-reduced-motion: reduce)');
-  const celular = matchMedia('(max-width: 720px)').matches;
+  const vertical = matchMedia('(max-width: 720px)').matches;
   let parado = false, naTela = true, espera = null;
 
   const tocar = () => {
     if (parado || !naTela || calmo.matches || !video.src) return;
     video.playbackRate = 0.6;
-    // se o navegador bloquear o início automático, a imagem das cortinas continua no lugar
     video.play().then(() => video.classList.add('is-visivel')).catch(() => {});
   };
 
   function carregar() {
     if (video.src || calmo.matches || navigator.connection?.saveData) return;
-    video.src = `assets/video/abertura${celular ? '-celular' : ''}.mp4`;
-    video.addEventListener('canplay', tocar, { once: true });
+    // o iPhone só toca sozinho com o vídeo mudo, em linha e pedindo o play direto
+    video.muted = true;
+    video.preload = 'auto';
+    video.src = `assets/video/abertura${vertical ? '-vertical' : ''}.mp4`;
+    video.load();
+    tocar();
   }
+  video.addEventListener('canplay', () => { if (video.paused && !video.ended) tocar(); });
+  // modo de pouca energia bloqueia o início automático: tenta de novo no primeiro toque
+  addEventListener('touchstart', () => { if (video.paused && !video.ended) tocar(); }, { once: true, passive: true });
 
   video.addEventListener('ended', () => {
     espera = setTimeout(() => {
@@ -25,7 +31,6 @@
     }, 2500);
   });
 
-  // fora da tela não gasta bateria
   new IntersectionObserver(([e]) => {
     naTela = e.isIntersecting;
     if (!naTela) video.pause();

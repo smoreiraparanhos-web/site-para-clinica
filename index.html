@@ -20,7 +20,8 @@
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/abertura.css">
 <link rel="stylesheet" href="assets/css/secoes.css">
-<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="assets/css/celular.css">
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('intro'))document.documentElement.classList.add('sem-intro')}catch(e){}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Acolher Psicologia e Saúde","telephone":"+55-51-99890-0520","areaServed":"Eldorado do Sul, RS","address":{"@type":"PostalAddress","streetAddress":"Av. Getúlio Vargas, 333, salas 01 e 06","addressLocality":"Eldorado do Sul","addressRegion":"RS","addressCountry":"BR"},"sameAs":["https://www.instagram.com/acolherpsi520/"]}
 </script>
@@ -35,6 +36,7 @@
   </symbol>
 </svg>
 
+<div class="intro" aria-hidden="true" data-intro><i></i><i></i><div><svg><use href="#marca"/></svg><b>Acolher</b></div></div>
 <div class="progresso" aria-hidden="true"></div>
 
 <header class="topo is-sobre-imagem" data-topo>
@@ -91,7 +93,7 @@
 
 <section class="idades secao" id="idades">
   <header><h2 data-titulo>Para quem é o cuidado</h2><p class="anim">Cada fase da vida merece ser escutada com atenção.</p></header>
-  <ul class="idades__lista">
+  <ul class="idades__lista" tabindex="0" aria-label="Fases da vida">
     <li class="idade anim"><svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M24 42V22M24 24C12 24 8 16 8 8c10 0 16 5 16 16ZM24 28c10 0 16-6 16-15-10 0-16 6-16 15Z"/></svg><h3>Infância</h3><p class="idade__tema">Emoções, desenvolvimento e expressão</p><p>A criança nem sempre explica com palavras. Brincar e desenhar também são formas de dizer.</p></li>
     <li class="idade anim"><svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M24 6a18 18 0 1 0 .1 0ZM31 17l-5 11-9 3 5-11Z"/></svg><h3>Adolescência</h3><p class="idade__tema">Identidade, relações e descobertas</p><p>Um lugar para falar de pressão, amizades e escolhas com alguém que escuta sem dar sermão.</p></li>
     <li class="idade anim"><svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M10 42c0-12 28-10 28-22S22 14 22 6M16 6h12M6 42h10"/></svg><h3>Vida adulta</h3><p class="idade__tema">Ansiedade, mudanças e autoconhecimento</p><p>Para quando a rotina pesa, uma relação muda ou bate a vontade de se entender melhor.</p></li>
@@ -174,7 +176,7 @@
 
 <section class="equipe secao" id="equipe">
   <header><h2 data-titulo>Quem vai te escutar</h2><p class="anim">Por trás de cada atendimento existe uma profissional, uma trajetória e um compromisso com o cuidado.</p></header>
-  <ul class="equipe__lista">
+  <ul class="equipe__lista" tabindex="0" aria-label="Equipe">
     <li class="pro anim"><div class="pro__arco" aria-hidden="true"><svg><use href="#marca"/></svg><b>SC</b></div><h3>Sabrina Souza da Cruz</h3><p>Psicóloga, CRP 07/13456</p></li>
     <li class="pro anim"><div class="pro__arco" aria-hidden="true"><svg><use href="#marca"/></svg><b>TQ</b></div><h3>Tatiana Quintana</h3><p>Psicóloga</p></li>
     <li class="pro anim"><div class="pro__arco" aria-hidden="true"><svg><use href="#marca"/></svg><b>RV</b></div><h3>Rosaura Vargas</h3><p>Neuropsicopedagoga</p></li>
@@ -252,7 +254,10 @@
 <button class="pausa" type="button" aria-pressed="false"><span class="oculto">Pausar animações</span></button>
 <a class="zap-fixo" data-zap data-zap-fixo href="https://wa.me/5551998900520">WhatsApp</a>
 
+<nav class="doca" aria-label="Atalhos"><a href="#servicos">Serviços</a><a href="#perguntas">Dúvidas</a><a data-zap href="https://wa.me/5551998900520">WhatsApp</a></nav>
+
 <script src="assets/js/abertura.js" defer></script>
 <script src="assets/js/pagina.js" defer></script>
+<script src="assets/js/celular.js" defer></script>
 </body>
 </html>
