@@ -20,14 +20,12 @@ Settings, Pages, "Deploy from a branch", branch `main`, pasta `/ (root)`.
 | Caminho | O que é |
 |---|---|
 | `index.html` | conteúdo da página |
-| `assets/css/base.css` | cores, fontes, topo, menu e botões |
-| `assets/css/abertura.css` | abertura em vídeo |
-| `assets/css/secoes.css` | seções e animações |
-| `assets/css/celular.css`, `assets/js/celular.js` | celular: alinhamento, trilha da borboleta, faixas, dúvidas |
-| `assets/js/abertura.js` | vídeo automático |
-| `assets/js/pagina.js` | entradas, menu, WhatsApp e pausa |
+| `assets/css/base.css` | fontes, cores, topo, menu e botões |
+| `assets/css/cena.css` | abertura tipográfica |
+| `assets/css/secoes.css` | seções e linha da borboleta |
+| `assets/js/cena.js` | respiração das palavras, títulos gigantes e leitura |
+| `assets/js/pagina.js` | menu, WhatsApp, dúvidas, pausa e borboleta |
 | `docs/` | registro das decisões de design |
-| `fontes/` | vídeo original, para gerar novas versões |
 
 HTML, CSS e JavaScript puros, sem instalação. As fontes tipográficas ficam no próprio projeto (licença SIL OFL).
 

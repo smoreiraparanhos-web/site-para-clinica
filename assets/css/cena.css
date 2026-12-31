@@ -1,0 +1,33 @@
+/* Abertura: a tipografia é a imagem */
+.cena{color:var(--lilas)}
+.palco{min-height:100svh;display:grid;gap:40px;align-content:center;padding:96px var(--margem) 48px}
+.titulo span,.grito span{display:block;white-space:nowrap}
+.titulo,.grito{font-family:var(--serifa);font-weight:300;font-variation-settings:"wght" var(--peso,300);line-height:.98;letter-spacing:-.025em}
+.titulo{font-size:clamp(2.5rem,11vw,9rem)}
+.grito{font-size:clamp(2.8rem,13vw,10rem)}
+.it{font-style:italic}
+.titulo .it{color:#fff}
+.luz,.asas,.guia{display:none}
+
+/* com movimento: um palco fixo que a rolagem atravessa */
+.mov .cena{height:310svh}
+.mov .palco{position:sticky;top:0;height:100svh;min-height:0;display:block;padding:0;overflow:hidden}
+.mov .titulo,.mov .grito{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:72px var(--margem) 40px}
+.mov .grito{opacity:0;align-items:center;text-align:center}
+.mov .titulo span,.mov .grito span{font-size:var(--tam)}
+.mov .titulo span{width:max-content}
+.mov .letra{display:inline-block;will-change:transform,opacity}
+.mov .titulo .letra{font-size:inherit;width:auto}
+.mov .luz{display:block;position:absolute;left:50%;top:50%;width:140vmax;height:140vmax;margin:-70vmax 0 0 -70vmax;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(207,162,209,.34),rgba(169,212,230,.10) 55%,transparent);animation:respirar 10s ease-in-out infinite}
+.mov .guia{display:grid;position:absolute;right:var(--margem);bottom:22px;font:italic 300 1.15rem var(--serifa);text-align:right}
+.guia span{grid-area:1/1;animation:puxa 10s ease-in-out infinite}
+.guia span:last-child{animation-name:solta}
+.mov .asas{display:block;position:absolute;left:50%;top:50%;width:100px;height:82px;margin:-41px 0 0 -50px;overflow:visible;opacity:0}
+.asas path{fill:var(--papel)}
+/* no fim do voo o palco vira papel, sem sobras escuras */
+.mov .palco::after{content:"";position:absolute;inset:0;background:var(--papel);opacity:var(--fim,0);pointer-events:none}
+.asas .asa{transform-origin:0 0;transform:scaleX(var(--abre,.2))}
+@keyframes respirar{0%,100%{transform:scale(.55)}40%{transform:scale(1)}}
+@keyframes puxa{0%{opacity:0}6%,34%{opacity:1}40%,100%{opacity:0}}
+@keyframes solta{0%,40%{opacity:0}48%,92%{opacity:1}100%{opacity:0}}
