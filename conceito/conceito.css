@@ -1,0 +1,54 @@
+/* Conceito "Palavras que respiram": a tipografia é a imagem. */
+@font-face{font-family:Fraunces;font-weight:100 900;font-display:swap;src:url(../assets/fonts/fraunces-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:Fraunces;font-style:italic;font-weight:100 900;font-display:swap;src:url(../assets/fonts/fraunces-latin-wght-italic.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:500;font-display:swap;src:url(../assets/fonts/figtree-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Alex Brush";font-display:swap;src:url(../assets/fonts/alex-brush-latin-400-normal.woff2) format("woff2")}
+
+:root{--noite:#2a182f;--lilas:#e8c8ea;--marca:#cfa2d1;--ceu:#a9d4e6;--papel:#f4edf2;--tinta:#2e2230;--ameixa:#6e3a74;
+  --margem:clamp(18px,5vw,64px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip}
+body{background:var(--noite);color:var(--lilas);font:500 1rem/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+:focus-visible{outline:3px solid var(--ceu);outline-offset:3px}
+
+.topo{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;gap:10px;padding:12px var(--margem);color:#fff;mix-blend-mode:difference}
+.topo__marca{font:400 2rem/1 "Alex Brush",cursive;margin-right:auto}
+.pausa,.topo__zap{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:99px;border:1px solid currentColor;background:none;color:inherit;font:inherit;text-decoration:none;cursor:pointer}
+
+/* sem JavaScript: tudo em sequência, legível */
+.palco{min-height:100svh;display:grid;gap:40px;align-content:center;padding:96px var(--margem) 48px}
+.linha,.grito span{display:block;white-space:nowrap}
+.titulo,.grito{font-family:Fraunces,Georgia,serif;font-weight:300;font-variation-settings:"wght" var(--peso,300);line-height:.98;letter-spacing:-.025em}
+.titulo{font-size:clamp(2.6rem,11vw,9rem)}
+.linha--i,.grito span:last-child{font-style:italic}
+.linha--i{color:#fff}
+.grito{font-size:clamp(3rem,14vw,11rem)}
+.luz,.asas,.respire{display:none}
+.leitura{min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:40px;padding:120px var(--margem);background:var(--papel);color:var(--tinta)}
+.leitura p{font:300 clamp(2.3rem,7.4vw,6.2rem)/1.1 Fraunces,Georgia,serif;letter-spacing:-.02em;max-width:16em}
+.leitura em{color:var(--ameixa)}
+.chamada{align-self:flex-start;min-height:56px;display:inline-flex;align-items:center;padding:0 30px;border-radius:99px;background:var(--ameixa);color:#fff;text-decoration:none}
+
+/* com movimento: um palco fixo que a rolagem atravessa */
+.js.mov .cena{height:520svh}
+.js.mov .palco{position:sticky;top:0;height:100svh;min-height:0;display:block;padding:0;overflow:hidden}
+.js.mov .titulo,.js.mov .grito{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:72px var(--margem) 40px}
+.js.mov .grito{opacity:0;align-items:center;text-align:center}
+.js.mov .linha,.js.mov .grito span{font-size:var(--tam)}
+.js.mov .linha{width:max-content}
+.js.mov .letra{display:inline-block;will-change:transform,opacity}
+.js.mov .luz{display:block;position:absolute;left:50%;top:50%;width:140vmax;height:140vmax;margin:-70vmax 0 0 -70vmax;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(207,162,209,.34),rgba(169,212,230,.10) 55%,transparent);animation:respirar 10s ease-in-out infinite}
+.js.mov .respire{display:grid;position:absolute;right:var(--margem);bottom:22px;font-style:italic;font-family:Fraunces,serif;font-size:1.1rem;text-align:right}
+.respire span{grid-area:1/1;animation:puxa 10s ease-in-out infinite}
+.respire span:last-child{animation-name:solta}
+.js.mov .asas{display:block;position:absolute;left:50%;top:50%;width:100px;height:82px;margin:-41px 0 0 -50px;overflow:visible;opacity:0}
+.asas path{fill:var(--papel)}
+.asa{transform-origin:0 0;transform:scaleX(var(--abre,.2))}
+@keyframes respirar{0%,100%{transform:scale(.55)}40%{transform:scale(1)}}
+@keyframes puxa{0%{opacity:0}6%,34%{opacity:1}40%,100%{opacity:0}}
+@keyframes solta{0%,40%{opacity:0}48%,92%{opacity:1}100%{opacity:0}}
+
+.js.mov .leitura .p{opacity:.14;transition:opacity .35s}
+.js.mov .leitura .p.lida{opacity:1}
+.parado *{animation-play-state:paused!important}
