@@ -1,0 +1,30 @@
+/* Abertura automática: o vídeo toca sozinho e as frases entram em sequência */
+.abertura{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;color:#fff;
+  background:url(../img/abertura-inicio.jpg) 58% center/cover}
+.abertura video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% center;opacity:0;transition:opacity 1.6s var(--ease)}
+.abertura video.is-visivel{opacity:1}
+/* véu que garante a leitura sobre qualquer quadro do vídeo */
+.abertura::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(34,20,38,.82),rgba(34,20,38,.68) 45%,rgba(34,20,38,.2) 80%),linear-gradient(transparent 60%,rgba(34,20,38,.45))}
+.abertura__texto{position:relative;z-index:1;display:grid;gap:24px;justify-items:start;padding:120px var(--gutter) 90px;max-width:calc(820px + 2 * var(--gutter));text-shadow:0 2px 20px rgba(34,20,38,.7)}
+h1{font:300 clamp(2.4rem,5.4vw,5rem)/1.07 var(--display);letter-spacing:-.02em;text-wrap:balance}
+h1 em{color:#f6d9f7}
+.abertura__sub{font-size:clamp(1.05rem,1.5vw,1.25rem);max-width:46ch}
+.abertura__botoes{display:flex;flex-wrap:wrap;gap:14px;text-shadow:none}
+.abertura__giro{display:grid;font:italic 300 1.45rem var(--display);color:#f6d9f7}
+.abertura__giro span{grid-area:1/1;opacity:0;animation:giro 12s var(--ease) infinite}
+.abertura__giro span:nth-child(2){animation-delay:4s}
+.abertura__giro span:nth-child(3){animation-delay:8s}
+@keyframes giro{0%{opacity:0;transform:translateY(12px)}5%,29%{opacity:1;transform:none}34%,100%{opacity:0;transform:translateY(-12px)}}
+.js .abertura__sub,.js .abertura__botoes,.js .abertura__giro{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease),transform 1s var(--ease)}
+.js .abertura.visivel .abertura__sub{opacity:1;transform:none;transition-delay:.55s}
+.js .abertura.visivel .abertura__botoes{opacity:1;transform:none;transition-delay:.75s}
+.js .abertura.visivel .abertura__giro{opacity:1;transform:none;transition-delay:1s}
+@media (max-width:720px){
+  .abertura{align-items:flex-end}
+  .abertura::after{background:linear-gradient(rgba(34,20,38,.45),rgba(34,20,38,.55) 25%,rgba(34,20,38,.85))}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .abertura__sub,.js .abertura__botoes,.js .abertura__giro{opacity:1;transform:none}
+  .abertura video{display:none}
+  .abertura__giro span:first-child{opacity:1}
+}
