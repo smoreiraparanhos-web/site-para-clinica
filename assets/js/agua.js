@@ -216,9 +216,9 @@ void main(){
   }
 
   const estagios = [...document.querySelectorAll('.estagio')].map(el => new Estagio(el));
-  let antes = 0, parado = false, rodando = false;
+  let antes = 0, rodando = false;
   function laco(agora) {
-    const dt = parado ? 0 : Math.min(.05, (agora - (antes || agora)) / 1000);
+    const dt = Math.min(.05, (agora - (antes || agora)) / 1000);
     antes = agora;
     estagios.forEach(e => e.quadro(dt));
     rodando = estagios.some(e => e.visivel);
@@ -226,7 +226,6 @@ void main(){
   }
   function acordar() { if (!rodando) { rodando = true; antes = 0; requestAnimationFrame(laco); } }
 
-  document.addEventListener('animacoes', e => { parado = e.detail.parado; });
   let largura = innerWidth, altura = innerHeight, espera;
   addEventListener('resize', () => {
     // a barra do navegador do celular muda só a altura: não vale refazer tudo

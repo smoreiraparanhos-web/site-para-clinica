@@ -63,10 +63,10 @@
 
   /* carta que se abre e rio que avança */
   const carta = document.querySelector('.carta');
-  let pedido = false, parado = false;
+  let pedido = false;
   function atualizar() {
     pedido = false;
-    if (calmo || parado) return;
+    if (calmo) return;
     const c = carta.getBoundingClientRect();
     if (c.top < innerHeight && c.bottom > 0) {
       const p = limitar((innerHeight * .88 - c.top) / (innerHeight * .62));
@@ -86,7 +86,6 @@
   }
   const agendar = () => { if (!pedido) { pedido = true; requestAnimationFrame(atualizar); } };
   addEventListener('scroll', agendar, { passive: true });
-  document.addEventListener('animacoes', e => { parado = e.detail.parado; agendar(); });
 
   /* estante: o livro escolhido fica de pé; os outros, empilhados */
   const estante = document.querySelector('.estante');

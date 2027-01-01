@@ -1,4 +1,4 @@
-/* WhatsApp, menu, tema do topo, pausa e dúvidas */
+/* WhatsApp, menu, tema do topo e dúvidas */
 (() => {
   const raiz = document.documentElement;
 
@@ -50,7 +50,7 @@
   const equipe = document.getElementById('equipe');
   const contato = document.getElementById('contato');
   const alvos = links.map(a => document.querySelector(a.hash));
-  let pedido = false, parado = false, subindo = false, antes = scrollY;
+  let pedido = false, subindo = false, antes = scrollY;
 
   function atualizar() {
     pedido = false;
@@ -70,13 +70,4 @@
   const agendar = () => { if (!pedido) { pedido = true; requestAnimationFrame(atualizar); } };
   addEventListener('scroll', agendar, { passive: true });
   agendar();
-
-  // um botão para parar o que se move sozinho
-  const pausa = document.querySelector('.pausa');
-  pausa.addEventListener('click', () => {
-    parado = raiz.classList.toggle('parado');
-    pausa.setAttribute('aria-pressed', parado);
-    pausa.firstElementChild.textContent = parado ? 'Retomar animações' : 'Pausar animações';
-    document.dispatchEvent(new CustomEvent('animacoes', { detail: { parado } }));
-  });
 })();

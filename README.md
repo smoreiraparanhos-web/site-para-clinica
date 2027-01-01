@@ -25,14 +25,14 @@ Settings, Pages, "Deploy from a branch", branch `main`, pasta `/ (root)`.
 | `assets/css/secoes.css` | carta, rio, mergulho, livros, pedras e dúvidas |
 | `assets/js/agua.js` | água em WebGL que reflete os títulos e responde ao toque |
 | `assets/js/cenas.js` | carta que se abre, rio, pedras e estante de livros |
-| `assets/js/pagina.js` | menu, WhatsApp, dúvidas e pausa |
+| `assets/js/pagina.js` | menu, WhatsApp e dúvidas |
 | `docs/` | registro das decisões de design |
 
 HTML, CSS e JavaScript puros, sem instalação. As fontes tipográficas ficam no próprio projeto (licença SIL OFL).
 
 ## Ao mudar CSS ou JavaScript
 
-Aumente o número em `?v=` de todos os arquivos no `index.html` (ex.: `3.1` para `3.2`).
+Aumente o número em `?v=` de todos os arquivos no `index.html` (ex.: `3.2` para `3.3`).
 Sem isso, quem já visitou o site pode ver a página nova com os estilos antigos.
 
 ## Fotos da equipe
