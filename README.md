@@ -30,6 +30,11 @@ Settings, Pages, "Deploy from a branch", branch `main`, pasta `/ (root)`.
 
 HTML, CSS e JavaScript puros, sem instalação. As fontes tipográficas ficam no próprio projeto (licença SIL OFL).
 
+## Ao mudar CSS ou JavaScript
+
+Aumente o número em `?v=` de todos os arquivos no `index.html` (ex.: `3.1` para `3.2`).
+Sem isso, quem já visitou o site pode ver a página nova com os estilos antigos.
+
 ## Fotos da equipe
 
 O sol atrás de cada nome é a moldura da foto. Coloque uma imagem quadrada dentro do `.disco`, no `index.html`:
