@@ -18,10 +18,19 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Ao mudar qualquer CSS ou JS, aumente o ?v= de todos: obriga o navegador a trocar os arquivos guardados -->
-<link rel="stylesheet" href="assets/css/base.css?v=3.2">
-<link rel="stylesheet" href="assets/css/agua.css?v=3.2">
-<link rel="stylesheet" href="assets/css/secoes.css?v=3.2">
-<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="assets/css/base.css?v=3.3">
+<link rel="stylesheet" href="assets/css/agua.css?v=3.3">
+<link rel="stylesheet" href="assets/css/hora.css?v=3.3">
+<link rel="stylesheet" href="assets/css/secoes.css?v=3.3">
+<script>
+document.documentElement.classList.add('js');
+/* hora do visitante; para mostrar a alguém: ?hora=7, ?hora=14, ?hora=18 ou ?hora=21 */
+(() => {
+  const pedida = new URLSearchParams(location.search).get('hora');
+  const h = pedida === null || pedida === '' || isNaN(pedida) ? new Date().getHours() : Number(pedida);
+  document.documentElement.classList.add('hora-' + (h < 5 || h >= 19 ? 'noite' : h < 10 ? 'manha' : h < 17 ? 'tarde' : 'entardecer'));
+})();
+</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Acolher Psicologia e Saúde","telephone":"+55-51-99890-0520","areaServed":"Eldorado do Sul, RS","address":{"@type":"PostalAddress","streetAddress":"Av. Getúlio Vargas, 333, salas 01 e 06","addressLocality":"Eldorado do Sul","addressRegion":"RS","addressCountry":"BR"},"sameAs":["https://www.instagram.com/acolherpsi520/"]}
 </script>
@@ -55,19 +64,54 @@
 
 <main id="conteudo" tabindex="-1">
 
-<!-- Os .estagio viram palcos de água em assets/js/agua.js. data-cores: céu alto, horizonte, água rasa, água funda -->
-<section class="estagio estagio--abertura" id="inicio" data-tema="agua" data-entrada data-agito="1.25" data-cores="#f7eef5 #fbd9cd #c9a9d6 #4b4a8a">
+<!-- Os .estagio viram palcos de água em assets/js/agua.js. data-cores: céu alto, horizonte, água rasa, água funda.
+     Abertura e #solte usam as cores da hora, em assets/css/hora.css -->
+<section class="estagio estagio--abertura segue-hora" id="inicio" data-tema="hora" data-entrada data-agito="1.25">
   <div class="palco">
     <div class="fala is-atual">
       <div class="fala__ceu"><h1 class="fala__sobe"><span class="linha">Aqui você</span> <span class="linha">pode soltar</span> <span class="linha">o peso.</span></h1></div>
     </div>
-    <div class="fala" data-cores="#f6edf6 #f3d3dc #b9a3d6 #44488a"><div class="fala__ceu"><p class="fala__sobe"><span class="linha">Sem</span> <span class="linha">pressa.</span></p></div></div>
-    <div class="fala" data-cores="#eef1f8 #dfd0ea #9fa9dc #3a4787"><div class="fala__ceu"><p class="fala__sobe"><span class="linha">Sem</span> <span class="linha">julgamento.</span></p></div></div>
-    <div class="fala" data-cores="#eaf4f8 #cfe3ef #8fb6dc #34508a"><div class="fala__ceu"><p class="fala__sobe"><span class="linha">Uma conversa</span> <span class="linha">de cada vez.</span></p></div></div>
+    <div class="fala"><div class="fala__ceu"><p class="fala__sobe"><span class="linha">Sem</span> <span class="linha">pressa.</span></p></div></div>
+    <div class="fala"><div class="fala__ceu"><p class="fala__sobe"><span class="linha">Sem</span> <span class="linha">julgamento.</span></p></div></div>
+    <div class="fala"><div class="fala__ceu"><p class="fala__sobe"><span class="linha">Uma conversa</span> <span class="linha">de cada vez.</span></p></div></div>
     <svg class="visita" viewBox="68 42 40 46" aria-hidden="true"><g class="bate"><path fill="#cfa2d1" d="M79.5 45.5C73 52 70.5 59 71 66C71.5 73 75 78 80 84C83 80 85 74 87.5 71.5L88 62C87 55 84 49 79.5 45.5Z"/><path fill="#8fc4da" d="M87.5 71C93 68 100 71 105.5 76.5C101 82 96 84 92 83C88 82 84 80 82.5 79C84 76 85.5 72.5 87.5 71Z"/></g></svg>
     <div class="abertura__base">
       <p>Psicologia para todas as idades, em Eldorado do Sul e on-line.</p>
       <a class="chamada chamada--clara" data-zap href="https://wa.me/5551998900520">Conversar com a Acolher</a>
+    </div>
+  </div>
+</section>
+
+<!-- "Solte o peso": só existe com JavaScript. Nada do que se escreve sai do aparelho (assets/js/soltar.js) -->
+<section class="estagio estagio--solte segue-hora so-js" id="solte" data-tema="hora" data-agito=".8">
+  <div class="palco">
+    <div class="fala is-atual">
+      <div class="fala__ceu"><h2 class="fala__sobe" id="solte-titulo"><span class="linha">O que está</span> <span class="linha">pesando hoje?</span></h2></div>
+      <div class="afunda" aria-hidden="true"></div>
+      <div class="fala__agua">
+        <form class="soltar" autocomplete="off">
+          <div class="soltar__campo"><input type="text" maxlength="60" aria-labelledby="solte-titulo" aria-describedby="solte-nota" placeholder="Escreva aqui" enterkeyhint="go" autocapitalize="sentences"><button type="submit">Soltar</button></div>
+          <p id="solte-nota">Ninguém lê e nada fica guardado.</p>
+        </form>
+        <div class="solto" role="status" tabindex="-1" hidden>
+          <p class="solto__frase">A água levou estas palavras. O que ficou, a gente pode conversar.</p>
+          <a class="chamada chamada--clara" data-zap href="https://wa.me/5551998900520">Conversar com a Acolher</a>
+          <button type="button" class="soltar__outra" data-voltar>Soltar outra coisa</button>
+        </div>
+        <div class="cuidado cuidado--vida" role="alert" tabindex="-1" hidden>
+          <p class="solto__frase">Isso é importante demais para ficar só aqui. Fale com alguém agora.</p>
+          <a class="chamada chamada--clara" href="tel:188">Ligar para o CVV, 188</a>
+          <p>Gratuito, 24 horas. Se há risco imediato, ligue <span class="junto"><a href="tel:192">192</a>.</span></p>
+          <button type="button" class="soltar__outra" data-voltar>Voltar</button>
+        </div>
+        <div class="cuidado cuidado--perigo" role="alert" tabindex="-1" hidden>
+          <p class="solto__frase">Você não precisa passar por isso sem ajuda.</p>
+          <a class="chamada chamada--clara" href="tel:190">Em perigo agora: ligar 190</a>
+          <p>Violência contra a mulher: <span class="junto"><a href="tel:180">180</a>.</span> Contra criança, idoso ou outra pessoa: <span class="junto"><a href="tel:100">100</a>.</span> Gratuitos, 24 horas.</p>
+          <button type="button" class="soltar__outra" data-voltar>Voltar</button>
+        </div>
+        <p class="solte__cvv">Em sofrimento intenso, ligue <span class="junto"><a href="tel:188">188</a></span> (CVV, 24 horas).</p>
+      </div>
     </div>
   </div>
 </section>
@@ -249,7 +293,14 @@
     <li class="pedra"><div><h3>Vocês conversam</h3><p>O primeiro encontro é para se conhecer.</p></div></li>
     <li class="pedra"><div><h3>O cuidado se ajusta</h3><p>O que não fizer sentido, vocês mudam juntos.</p></div></li>
   </ol>
-  <a class="chamada" data-zap="Oi!" href="https://wa.me/5551998900520">Mandar um “oi”</a>
+  <form class="mensagem so-js" aria-labelledby="mensagem-titulo">
+    <h3 id="mensagem-titulo">A gente escreve com você</h3>
+    <fieldset><legend>Para quem é o atendimento?</legend><div><label><input type="radio" name="quem" value="para mim"><span>Para mim</span></label><label><input type="radio" name="quem" value="para meu filho ou filha"><span>Para meu filho ou filha</span></label><label><input type="radio" name="quem" value="para outra pessoa"><span>Para outra pessoa</span></label></div></fieldset>
+    <fieldset hidden><legend>Presencial ou on-line?</legend><div><label><input type="radio" name="modo" value="presencial"><span>Presencial</span></label><label><input type="radio" name="modo" value="on-line"><span>On-line</span></label><label><input type="radio" name="modo" value="presencial ou on-line"><span>Tanto faz</span></label></div></fieldset>
+    <fieldset hidden><legend>Qual período é melhor?</legend><div><label><input type="radio" name="turno" value="de preferência pela manhã"><span>Manhã</span></label><label><input type="radio" name="turno" value="de preferência à tarde"><span>Tarde</span></label><label><input type="radio" name="turno" value="de preferência à noite"><span>Noite</span></label><label><input type="radio" name="turno" value="em qualquer período"><span>Qualquer um</span></label></div></fieldset>
+    <div class="mensagem__fim" role="status" hidden><p class="mensagem__texto"></p><a class="chamada" target="_blank" rel="noopener" href="https://wa.me/5551998900520">Enviar no WhatsApp</a></div>
+  </form>
+  <a class="chamada chamada--oi" data-zap="Oi!" href="https://wa.me/5551998900520">Mandar só um “oi”</a>
 </section>
 
 <section class="conversa" id="perguntas" data-tema="papel">
@@ -300,8 +351,10 @@
 
 <a class="zap-fixo" data-zap href="https://wa.me/5551998900520"><span class="oculto">Conversar pelo WhatsApp</span></a>
 
-<script src="assets/js/agua.js?v=3.2" defer></script>
-<script src="assets/js/cenas.js?v=3.2" defer></script>
-<script src="assets/js/pagina.js?v=3.2" defer></script>
+<script src="assets/js/agua.js?v=3.3" defer></script>
+<script src="assets/js/cenas.js?v=3.3" defer></script>
+<script src="assets/js/soltar.js?v=3.3" defer></script>
+<script src="assets/js/mensagem.js?v=3.3" defer></script>
+<script src="assets/js/pagina.js?v=3.3" defer></script>
 </body>
 </html>
