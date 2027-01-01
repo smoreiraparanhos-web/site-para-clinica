@@ -26,7 +26,8 @@
   /* rio: passa na margem oposta à de cada texto e cruza nos intervalos */
   const margens = document.querySelector('.margens');
   const fases = [...margens.querySelectorAll('.fase')];
-  const rio = svg('svg', { class: 'rio', 'aria-hidden': 'true' });
+  // posição fixada aqui também: o desenho nunca pode empurrar a altura que ele mesmo mede
+  const rio = svg('svg', { class: 'rio', 'aria-hidden': 'true', style: 'position:absolute;inset:0;width:100%;height:100%' });
   const camadas = ['leito', 'corrente', 'fio', 'fio fio--b'].map(c => svg('path', { class: c }));
   const guia = svg('g', { class: 'guia-rio' });
   guia.innerHTML = '<g class="bate"><path fill="#cfa2d1" d="M0 0C-9-22-25-44-44-36C-56-26-40-4 0 0Z"/><path fill="#a9d4e6" d="M0 3C-22 2-43 13-37 28C-27 42-8 26 0 3Z"/><path fill="#cfa2d1" d="M0 0C9-22 25-44 44-36C56-26 40-4 0 0Z"/><path fill="#a9d4e6" d="M0 3C22 2 43 13 37 28C27 42 8 26 0 3Z"/></g>';
