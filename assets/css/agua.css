@@ -65,9 +65,9 @@ html:not(.mov) :is(.abas,.disco:empty){display:none}
   .mov .fala--pro:nth-child(4) .fala__sobe{translate:17vw}
   .mov .fala--pro:nth-child(4) .disco{left:calc(50% - 34vw)}
   /* com foto: nome de um lado, retrato do outro */
-  .mov .fala--pro:has(img) .disco{width:44svh;bottom:2svh;left:calc(50% + 42vw)}
+  .mov .fala--pro:has(img) .disco{width:44svh;bottom:2svh;left:calc(50% + 48vw)}
   .mov .fala--pro:has(img) .fala__sobe{translate:-21vw}
-  .mov .fala--pro:nth-child(4):has(img) .disco{left:calc(50% - 42vw)}
+  .mov .fala--pro:nth-child(4):has(img) .disco{left:calc(50% - 48vw)}
   .mov .fala--pro:nth-child(4):has(img) .fala__sobe{translate:21vw}
 }
 
