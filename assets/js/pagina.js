@@ -1,4 +1,4 @@
-/* WhatsApp, menu, tema do topo, pausa e dúvidas */
+/* WhatsApp, menu, tema do topo e dúvidas */
 (() => {
   const raiz = document.documentElement;
 
@@ -46,11 +46,12 @@
   const topo = document.querySelector('.topo');
   const temas = [...document.querySelectorAll('[data-tema]')].filter(s => s !== topo);
   const fixo = document.querySelector('.zap-fixo');
-  const abertura = document.getElementById('inicio');
+  const solte = document.getElementById('solte');
   const equipe = document.getElementById('equipe');
+  const comecar = document.getElementById('comecar');
   const contato = document.getElementById('contato');
   const alvos = links.map(a => document.querySelector(a.hash));
-  let pedido = false, parado = false, subindo = false, antes = scrollY;
+  let pedido = false, subindo = false, antes = scrollY;
 
   function atualizar() {
     pedido = false;
@@ -58,11 +59,12 @@
     if (Math.abs(scrollY - antes) > 6) { subindo = scrollY < antes; antes = scrollY; }
     const sob = temas.find(s => { const r = s.getBoundingClientRect(); return r.top <= 34 && r.bottom > 34; });
     // sobre a água o topo é transparente; quando o palco sai de cena, ganha fundo
-    if (sob) topo.dataset.tema = sob.dataset.tema === 'agua' && sob.getBoundingClientRect().bottom < innerHeight - 20 ? 'papel' : sob.dataset.tema;
-    // abertura, equipe e contato já têm o próprio botão
+    if (sob) topo.dataset.tema = /^(agua|hora)$/.test(sob.dataset.tema) && sob.getBoundingClientRect().bottom < innerHeight - 20 ? 'papel' : sob.dataset.tema;
+    // abertura, equipe, começar e contato já têm o próprio botão
     const e = equipe.getBoundingClientRect();
-    const naEquipe = e.top < innerHeight && e.bottom > innerHeight * .3;
-    fixo.classList.toggle('is-visivel', subindo && !naEquipe && abertura.getBoundingClientRect().bottom < innerHeight * .5 && contato.getBoundingClientRect().top > innerHeight);
+    const c = comecar.getBoundingClientRect();
+    const temBotao = [e, c].some(r => r.top < innerHeight && r.bottom > innerHeight * .3);
+    fixo.classList.toggle('is-visivel', subindo && !temBotao && solte.getBoundingClientRect().bottom < innerHeight * .5 && contato.getBoundingClientRect().top > innerHeight);
     let atual = -1;
     alvos.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .4) atual = i; });
     links.forEach((a, i) => i === atual ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
@@ -70,13 +72,4 @@
   const agendar = () => { if (!pedido) { pedido = true; requestAnimationFrame(atualizar); } };
   addEventListener('scroll', agendar, { passive: true });
   agendar();
-
-  // um botão para parar o que se move sozinho
-  const pausa = document.querySelector('.pausa');
-  pausa.addEventListener('click', () => {
-    parado = raiz.classList.toggle('parado');
-    pausa.setAttribute('aria-pressed', parado);
-    pausa.firstElementChild.textContent = parado ? 'Retomar animações' : 'Pausar animações';
-    document.dispatchEvent(new CustomEvent('animacoes', { detail: { parado } }));
-  });
 })();

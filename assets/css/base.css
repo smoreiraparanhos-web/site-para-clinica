@@ -35,11 +35,9 @@ img{display:block;max-width:100%}
 .topo[data-tema=papel]{background:rgba(251,245,246,.94);color:var(--tinta)}
 .topo__marca{display:flex;align-items:center;gap:8px;margin-right:auto;min-height:44px;text-decoration:none;font:400 2rem/1 "Alex Brush",cursive}
 .topo__marca svg{width:48px;height:37px}
-.topo__zap,.pausa,.topo__abrir{height:44px;border-radius:99px;border:1px solid currentColor;background:none;color:inherit;cursor:pointer}
+.topo__zap,.topo__abrir{height:44px;border-radius:99px;border:1px solid currentColor;background:none;color:inherit;cursor:pointer}
 .topo__zap{display:inline-flex;align-items:center;padding:0 18px;font-weight:600;text-decoration:none}
-.pausa,.topo__abrir{width:44px;display:grid;place-content:center}
-.pausa::before{content:"";width:10px;height:14px;border-inline:3px solid currentColor}
-.pausa[aria-pressed=true]::before{width:0;height:0;border-block:7px solid transparent;border-left:12px solid currentColor;border-right:0;margin-left:3px}
+.topo__abrir{width:44px;display:grid;place-content:center}
 .topo__abrir{gap:6px;position:relative;z-index:2}
 .topo__abrir span{width:20px;height:2px;background:currentColor;transition:transform .35s var(--ease)}
 .menu-aberto .topo__abrir span:first-child{transform:translateY(4px) rotate(45deg)}
@@ -56,8 +54,8 @@ img{display:block;max-width:100%}
 .menu-aberto .topo__marca{position:relative;z-index:2}
 .menu-aberto .menu{visibility:visible;opacity:1}
 .menu-aberto .menu li{opacity:1;transform:none;transition-delay:calc(var(--i)*.06s)}
-.menu-aberto .pausa,.menu-aberto .topo__zap,.menu-aberto .zap-fixo{visibility:hidden}
-html:not(.js) .menu,html:not(.js) .topo__abrir,html:not(.js) .pausa{display:none}
+.menu-aberto .topo__zap,.menu-aberto .zap-fixo{visibility:hidden}
+html:not(.js) .menu,html:not(.js) .topo__abrir{display:none}
 
 .chamada,.botao{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border:0;border-radius:99px;background:var(--ameixa);color:#fff;font:600 1.05rem var(--sans);text-decoration:none;cursor:pointer;transition:background-color .25s,transform .25s var(--ease)}
 .chamada:hover,.botao:hover{background:#552a5b}
@@ -74,9 +72,7 @@ html:not(.js) .menu,html:not(.js) .topo__abrir,html:not(.js) .pausa{display:none
   .zap-fixo{display:grid}
 }
 
-.parado *,.parado *::before,.parado *::after{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .pausa{display:none!important}
 }

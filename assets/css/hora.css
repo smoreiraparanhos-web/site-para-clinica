@@ -1,0 +1,41 @@
+/* A água segue o relógio de quem visita. A classe hora-* entra no <head> antes da primeira pintura.
+   --cores: céu alto, horizonte, água rasa, água funda (lidas por agua.js, uma por fala)
+   --astro: x, y, raio, brilho (frações da tela) e --astro-cor. --estrelas: de 0 a 1 */
+.segue-hora{--texto-hora:var(--tinta);color:var(--texto-hora);--cores:#eaf4f8 #cfe3ef #8fb6dc #34508a}
+#inicio,#inicio .fala:nth-of-type(1){--cores:#f7eef5 #fbd9cd #c9a9d6 #4b4a8a}
+#inicio .fala:nth-of-type(2){--cores:#f6edf6 #f3d3dc #b9a3d6 #44488a}
+#inicio .fala:nth-of-type(3){--cores:#eef1f8 #dfd0ea #9fa9dc #3a4787}
+#inicio .fala:nth-of-type(4){--cores:#eaf4f8 #cfe3ef #8fb6dc #34508a}
+
+.hora-tarde .segue-hora{--cores:#f6edf6 #efd9e6 #b79ed0 #48458a}
+.hora-tarde #inicio,.hora-tarde #inicio .fala:nth-of-type(1){--cores:#e6f4fb #cfe9f4 #8cc3de #2f5f92}
+.hora-tarde #inicio .fala:nth-of-type(2){--cores:#eaf2fb #d8e3f6 #95b4e0 #345595}
+.hora-tarde #inicio .fala:nth-of-type(3){--cores:#f0eefa #e1daf3 #a6a6dc #41498f}
+.hora-tarde #inicio .fala:nth-of-type(4){--cores:#f6edf6 #efd9e6 #b79ed0 #48458a}
+
+.hora-entardecer .segue-hora{--cores:#d9c6ec #d9a2c6 #8b79c4 #353a7e;--astro:.5 .5 .17 .9;--astro-cor:#ffe0ae}
+.hora-entardecer #inicio,.hora-entardecer #inicio .fala:nth-of-type(1){--cores:#f3dff0 #ffc2a6 #cf8fb4 #4a3a80}
+.hora-entardecer #inicio .fala:nth-of-type(2){--cores:#efd6ec #fbb3a8 #b985bd #443a80}
+.hora-entardecer #inicio .fala:nth-of-type(3){--cores:#e6cfec #eda8b6 #a37fc4 #3d3a80}
+.hora-entardecer #inicio .fala:nth-of-type(4){--cores:#d9c6ec #d9a2c6 #8b79c4 #353a7e}
+
+.hora-noite .segue-hora{--texto-hora:#fff;--cores:#141d44 #2f4a86 #4068a6 #13224a;--astro:.78 .17 .045 1;--astro-cor:#fff3d6;--estrelas:1}
+.hora-noite #inicio,.hora-noite #inicio .fala:nth-of-type(1){--cores:#15143a #3a3474 #4d4790 #16143c}
+.hora-noite #inicio .fala:nth-of-type(2){--cores:#14163c #33397a #434e98 #141740}
+.hora-noite #inicio .fala:nth-of-type(3){--cores:#131a40 #2d417f #3a5a9c #121c44}
+.hora-noite #inicio .fala:nth-of-type(4){--cores:#141d44 #2f4a86 #4068a6 #13224a}
+
+@media (min-width:900px){.hora-noite .segue-hora{--astro:.86 .2 .05 1}}
+
+#contato{--astro:.8 .17 .04 .9;--astro-cor:#ffeede;--estrelas:.7}
+.topo[data-tema=hora]{color:var(--tinta)}
+.hora-noite .topo[data-tema=hora]{color:#fff}
+
+/* fundo enquanto a água carrega, e o definitivo para quem não a tem */
+.segue-hora{background:linear-gradient(#f7eef5,#fbd9cd 50%,#c9a9d6 56%,#4b4a8a)}
+.hora-tarde .segue-hora{background:linear-gradient(#e6f4fb,#cfe9f4 50%,#8cc3de 56%,#2f5f92)}
+.hora-entardecer .segue-hora{background:linear-gradient(#f3dff0,#ffc2a6 50%,#cf8fb4 56%,#4a3a80)}
+.hora-noite .segue-hora{background:linear-gradient(#15143a,#3a3474 50%,#4d4790 56%,#16143c)}
+html:not(.mov) .segue-hora{background:linear-gradient(#f7eef5,#f0d3dc)}
+html.hora-noite:not(.mov) .segue-hora{background:linear-gradient(#15143a,#3a3474)}
+html.hora-noite:not(.mov) .segue-hora :is(.abertura__base,.fala__agua){color:#fff}
