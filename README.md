@@ -21,13 +21,29 @@ Settings, Pages, "Deploy from a branch", branch `main`, pasta `/ (root)`.
 |---|---|
 | `index.html` | conteúdo da página |
 | `assets/css/base.css` | fontes, cores, topo, menu e botões |
-| `assets/css/cena.css` | abertura tipográfica |
-| `assets/css/secoes.css` | seções e linha da borboleta |
-| `assets/js/cena.js` | respiração das palavras, títulos gigantes e leitura |
-| `assets/js/pagina.js` | menu, WhatsApp, dúvidas, pausa e borboleta |
+| `assets/css/agua.css` | palcos de água: abertura, equipe e contato |
+| `assets/css/secoes.css` | carta, rio, mergulho, livros, pedras e dúvidas |
+| `assets/js/agua.js` | água em WebGL que reflete os títulos e responde ao toque |
+| `assets/js/cenas.js` | carta que se abre, rio, pedras e estante de livros |
+| `assets/js/pagina.js` | menu, WhatsApp, dúvidas e pausa |
 | `docs/` | registro das decisões de design |
 
 HTML, CSS e JavaScript puros, sem instalação. As fontes tipográficas ficam no próprio projeto (licença SIL OFL).
+
+## Fotos da equipe
+
+O sol atrás de cada nome é a moldura da foto. Coloque uma imagem quadrada dentro do `.disco`, no `index.html`:
+
+```html
+<img src="assets/img/equipe-sabrina.webp" width="800" height="800" loading="lazy" alt="Sabrina Souza da Cruz, psicóloga">
+```
+
+Ela preenche o sol e aparece refletida na água, sem mexer no código.
+
+## Livros
+
+As capas do site são desenhos próprios, não as capas das editoras. Cada livro é um `<li class="livro">` no `index.html`.
+Antes de vender: definir preço e estoque e confirmar com o CRP se a clínica pode vender a pacientes.
 
 ## Antes de virar o site oficial
 

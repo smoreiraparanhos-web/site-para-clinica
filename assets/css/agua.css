@@ -1,0 +1,94 @@
+/* Palcos de água: abertura, equipe e contato.
+   --h: altura do horizonte; --sobe: quanto a fala ainda está submersa; --alfa e --surge: opacidades (agua.js) */
+.palco{--h:.57;position:relative;overflow:hidden}
+.agua{position:absolute;inset:0;width:100%;height:100%}
+.fala__ceu{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center}
+.fala__sobe{font:400 clamp(2rem,min(15.4vw,15.4svh),11rem)/.96 var(--serifa);letter-spacing:-.03em}
+.linha{display:block;width:max-content;margin-inline:auto}
+.estagio--abertura{background:linear-gradient(#f7eef5,#fbd9cd 50%,#c9a9d6 56%,#4b4a8a)}
+.estagio--equipe{background:linear-gradient(#f3e6f4,#e3cdec 50%,#b6a3d8 56%,#46407f)}
+.estagio--contato{background:linear-gradient(#2f2a5a,#7d5a94 50%,#7a5f9c 56%,#211d47);color:#fff}
+.abertura__base,.fala__agua{display:flex;flex-direction:column;align-items:center;gap:18px;color:#fff;text-align:center}
+.abertura__base p{font-size:1.2rem;max-width:34em;text-wrap:balance}
+
+/* a borboleta da marca visita a abertura */
+.visita{width:58px;height:66px;margin-inline:auto;overflow:visible}
+.mov .visita{position:absolute;left:62%;top:max(13%,96px);z-index:1;animation:visitar 16s ease-in-out infinite}
+.bate{transform-origin:50% 60%;transform-box:fill-box;animation:bater 1.5s ease-in-out infinite}
+@keyframes bater{50%{transform:scaleX(.55)}}
+@keyframes visitar{25%{transform:translate(-34vw,30px) rotate(-14deg)}50%{transform:translate(-18vw,-14px) rotate(8deg)}75%{transform:translate(8vw,26px) rotate(14deg)}}
+
+/* sem movimento: as falas ficam em sequência, todas visíveis */
+.palco{display:grid;grid-template-columns:minmax(0,1fr);gap:56px;padding:120px var(--margem) 72px}
+.fala__agua{margin-top:24px}
+html:not(.mov) .fala__sobe{font-size:clamp(2rem,12.6vw,8rem)}
+html:not(.mov) .fala--pro .fala__sobe{font-size:clamp(3rem,20vw,11rem)}
+html:not(.mov) .fala--pro:has(img) .disco{margin-bottom:24px}
+html:not(.mov) .estagio{background:linear-gradient(#f7eef5,#f0d3dc)}
+html:not(.mov) .estagio--contato{background:linear-gradient(#2f2a5a,#211d47)}
+html:not(.mov) .estagio:not(.estagio--contato) :is(.abertura__base,.fala__agua){color:var(--tinta)}
+html:not(.mov) :is(.abas,.disco:empty){display:none}
+
+/* com movimento */
+.mov .estagio{height:calc(100svh + (var(--n,1) - 1)*64svh)}
+.mov .palco{position:sticky;top:0;display:block;height:100svh;padding:0;touch-action:pan-y}
+.mov .fala{position:absolute;inset:0;visibility:hidden}
+.mov .fala.is-atual{visibility:visible}
+.mov .fala__ceu{position:absolute;inset:0 0 auto;height:calc(var(--h)*100%);overflow:hidden;padding:0 12px}
+.mov .fala__sobe{transform:translateY(var(--sobe,0));opacity:var(--alfa,1)}
+.mov .fala__ceu .linha:last-child{padding-bottom:.2em}
+.fala--pro .linha--menor{padding-bottom:.35em}
+.mov .abertura__base,.mov .fala__agua{position:absolute;inset:auto var(--margem) calc(36px + env(safe-area-inset-bottom))}
+.mov .fala__agua{margin:0;opacity:var(--surge,1)}
+
+/* equipe: cada profissional nasce com o próprio sol; a foto real preenche o disco */
+.disco{position:relative;width:min(74vw,40svh);aspect-ratio:1;border-radius:50%;overflow:hidden;margin-inline:auto}
+.disco img{width:100%;height:100%;object-fit:cover;object-position:top}
+.fala--pro .fala__sobe{font-size:clamp(3rem,min(25.5vw,25svh),17rem);line-height:.8;position:relative}
+.nome{font:inherit;letter-spacing:-.04em}
+.linha--menor{font-size:.34em;line-height:1.25;letter-spacing:-.015em;font-style:italic;font-weight:300}
+.mov .fala--pro .disco{position:absolute;left:50%;bottom:min(7vw,5svh);transform:translateX(-50%)}
+.mov .fala--pro .nome{position:relative}
+/* com foto, o disco sobe para o nome não cobrir o rosto */
+.mov .fala--pro:has(img) .disco{width:min(64vw,31svh);bottom:calc(min(25.5vw,25svh)*1.12 + 6px)}
+.fala__agua p{font-size:1.25rem;font-weight:500}
+.mov .estagio--equipe .fala__agua{bottom:calc(104px + env(safe-area-inset-bottom))}
+.abas{position:absolute;inset:auto 0 calc(26px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:4px;z-index:2}
+.abas button{min-height:48px;padding:0 16px;border:0;background:none;color:#fff;font:500 1.0625rem var(--sans);cursor:pointer;border-radius:99px;transition:background-color .3s}
+.abas button[aria-current]{background:rgba(255,255,255,.22)}
+@media (min-width:900px){
+  .visita{width:74px;height:84px}
+  .mov .visita{left:82%;top:22%;animation-duration:20s;animation-name:visitar-largo}
+  .mov .fala--pro .disco{width:44svh;bottom:3svh}
+  .mov .fala--pro:nth-child(3) .fala__sobe{translate:-17vw}
+  .mov .fala--pro:nth-child(3) .disco{left:calc(50% + 34vw)}
+  .mov .fala--pro:nth-child(4) .fala__sobe{translate:17vw}
+  .mov .fala--pro:nth-child(4) .disco{left:calc(50% - 34vw)}
+  /* com foto: nome de um lado, retrato do outro */
+  .mov .fala--pro:has(img) .disco{width:44svh;bottom:2svh;left:calc(50% + 42vw)}
+  .mov .fala--pro:has(img) .fala__sobe{translate:-21vw}
+  .mov .fala--pro:nth-child(4):has(img) .disco{left:calc(50% - 42vw)}
+  .mov .fala--pro:nth-child(4):has(img) .fala__sobe{translate:21vw}
+}
+
+/* contato */
+.estagio--contato .palco{--h:.5}
+.dados{display:flex;flex-wrap:wrap;justify-content:center;gap:0 32px;font-style:normal}
+.dados a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.45)}
+@keyframes visitar-largo{33%{transform:translate(-5vw,70px) rotate(-12deg)}66%{transform:translate(6vw,-30px) rotate(12deg)}}
+@media (max-width:720px){
+  .dados{flex-direction:column;align-items:center}
+  .mov .estagio--contato .fala__agua{bottom:22px}
+}
+/* celular deitado */
+@media (max-height:480px){
+  .mov .abertura__base p{display:none}
+  .mov .abertura__base{bottom:16px}
+  .mov .visita{display:none}
+  .mov .fala__agua{gap:8px}
+  .mov .estagio--equipe .palco{--h:.5}
+  .mov .estagio--equipe .fala__agua{bottom:54px}
+  .mov .estagio--contato .fala__agua{bottom:8px}
+  .mov .palco .chamada{min-height:46px}
+  .abas{bottom:4px}
+}
