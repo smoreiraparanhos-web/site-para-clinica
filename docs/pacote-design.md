@@ -1,3 +1,26 @@
+# Design da versão 3: Remanso
+
+**Ideia:** a água não apaga o que se sente, ela se acalma. A página começa agitada, mergulha até o fundo nos serviços, respira e volta à superfície para conhecer a equipe.
+
+**Cores:** lilás e azul da borboleta, com o pêssego do amanhecer. Ameixa para textos e botões.
+
+**Cada parte tem um formato:**
+
+| Parte | Formato | Por quê |
+|---|---|---|
+| Abertura | título refletido na água, que reage ao toque | o visitante participa antes de ler |
+| A clínica | carta que se desdobra | é um convite, não um texto institucional |
+| Para quem | rio que troca de margem | as fases da vida são um percurso |
+| Serviços | camadas cada vez mais fundas | a pessoa se reconhece na frase, depois lê o nome técnico |
+| Equipe | uma tela por profissional, com um sol próprio | destaque máximo; o sol é a moldura da foto |
+| Livros | estante em que se escolhe o livro | leitura é parte do cuidado da clínica |
+| Como começar | pedras para atravessar | mostra passos sem numerar |
+| Dúvidas | conversa em balões | lembra o WhatsApp, onde o contato acontece |
+
+**Cuidado com palavras:** evitar "fundo do poço", "afogar" e afins. O tema é água calma.
+
+---
+
 > Registro do projeto da versão 1 (abertura controlada pela rolagem, com fotos). A versão atual, 2, tem abertura automática e está sem fotos.
 
 # Pacote de design: Acolher Psicologia e Saúde

@@ -1,7 +1,6 @@
-/* WhatsApp, menu, tema do topo, pausa, dúvidas e linha da borboleta */
+/* WhatsApp, menu, tema do topo, pausa e dúvidas */
 (() => {
   const raiz = document.documentElement;
-  const calmo = matchMedia('(prefers-reduced-motion: reduce)');
 
   // mensagem pronta no WhatsApp (cada serviço leva o próprio assunto)
   const padrao = 'Olá! Vi o site da Acolher e gostaria de saber sobre os horários de atendimento.';
@@ -43,54 +42,34 @@
   });
   extras[0].parentElement.append(mais);
 
-  // linha com a borboleta, da apresentação até o convite
-  const principal = document.getElementById('conteudo');
-  const inicio = document.getElementById('sobre');
-  const contato = document.getElementById('contato');
-  const linha = document.createElement('div');
-  linha.className = 'trilha';
-  linha.setAttribute('aria-hidden', 'true');
-  linha.innerHTML = '<i></i><b></b><svg viewBox="68 42 40 46"><g class="asas-t">' +
-    '<path fill="#cfa2d1" stroke="currentColor" stroke-width="1.6" d="M79.5 45.5C73 52 70.5 59 71 66C71.5 73 75 78 80 84C83 80 85 74 87.5 71.5L88 62C87 55 84 49 79.5 45.5Z"/>' +
-    '<path fill="#a9d4e6" stroke="currentColor" stroke-width="1.6" d="M87.5 71C93 68 100 71 105.5 76.5C101 82 96 84 92 83C88 82 84 80 82.5 79C84 76 85.5 72.5 87.5 71Z"/></g></svg>';
-  principal.append(linha);
-  const barra = linha.querySelector('b');
-  const borboleta = linha.querySelector('svg');
-
-  // topo, botão fixo, seção atual e borboleta acompanham a rolagem
+  // topo, botão fixo e seção atual acompanham a rolagem
   const topo = document.querySelector('.topo');
   const temas = [...document.querySelectorAll('[data-tema]')].filter(s => s !== topo);
   const fixo = document.querySelector('.zap-fixo');
-  const cena = document.querySelector('.cena');
+  const abertura = document.getElementById('inicio');
+  const equipe = document.getElementById('equipe');
+  const contato = document.getElementById('contato');
   const alvos = links.map(a => document.querySelector(a.hash));
-  let topoLinha = 0, altura = 0, pedido = false, parado = false;
+  let pedido = false, parado = false, subindo = false, antes = scrollY;
 
   function atualizar() {
     pedido = false;
+    // o botão fixo volta quando a pessoa sobe a página, para não cobrir a leitura
+    if (Math.abs(scrollY - antes) > 6) { subindo = scrollY < antes; antes = scrollY; }
     const sob = temas.find(s => { const r = s.getBoundingClientRect(); return r.top <= 34 && r.bottom > 34; });
-    if (sob) {
-      // no fim da abertura as asas cobrem a tela: o topo já fica claro
-      const claro = sob === cena && raiz.classList.contains('mov') && -cena.getBoundingClientRect().top > (cena.offsetHeight - innerHeight) * .9;
-      topo.dataset.tema = claro ? 'papel' : sob.dataset.tema;
-    }
-    fixo.classList.toggle('is-visivel', cena.getBoundingClientRect().bottom < innerHeight * .5 && contato.getBoundingClientRect().top > innerHeight);
+    // sobre a água o topo é transparente; quando o palco sai de cena, ganha fundo
+    if (sob) topo.dataset.tema = sob.dataset.tema === 'agua' && sob.getBoundingClientRect().bottom < innerHeight - 20 ? 'papel' : sob.dataset.tema;
+    // abertura, equipe e contato já têm o próprio botão
+    const e = equipe.getBoundingClientRect();
+    const naEquipe = e.top < innerHeight && e.bottom > innerHeight * .3;
+    fixo.classList.toggle('is-visivel', subindo && !naEquipe && abertura.getBoundingClientRect().bottom < innerHeight * .5 && contato.getBoundingClientRect().top > innerHeight);
     let atual = -1;
     alvos.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .4) atual = i; });
     links.forEach((a, i) => i === atual ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
-    if (parado || calmo.matches || !altura) return;
-    const andado = Math.min(altura, Math.max(0, scrollY + innerHeight * .45 - topoLinha));
-    barra.style.transform = `scaleY(${(andado / altura).toFixed(4)})`;
-    borboleta.style.transform = `translateY(${Math.min(altura - 30, andado).toFixed(1)}px)`;
   }
   const agendar = () => { if (!pedido) { pedido = true; requestAnimationFrame(atualizar); } };
-  new ResizeObserver(() => {
-    linha.style.top = `${inicio.offsetTop + 24}px`;
-    altura = contato.offsetTop - inicio.offsetTop - 24;
-    linha.style.height = `${altura}px`;
-    topoLinha = linha.getBoundingClientRect().top + scrollY;
-    agendar();
-  }).observe(principal);
   addEventListener('scroll', agendar, { passive: true });
+  agendar();
 
   // um botão para parar o que se move sozinho
   const pausa = document.querySelector('.pausa');
